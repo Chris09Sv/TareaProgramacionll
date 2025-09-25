@@ -1,0 +1,12 @@
+﻿@model ActividadUnidad1.Models.Saludo
+@{
+    ViewData["Title"] = "Saludo";
+}
+
+<h1>Saludo</h1>
+
+<p>
+    Hola, me llamo <strong>@Model.Nombre @Model.Apellido</strong>.<br />
+    Matrícula: @Model.Matricula<br />
+    Fecha: @DateTime.Now;
+</p>

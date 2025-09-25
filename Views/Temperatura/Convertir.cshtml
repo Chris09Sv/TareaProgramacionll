@@ -1,0 +1,18 @@
+﻿@model ActividadUnidad1.Models.Temperatura
+
+<h1>Fahrenheit → Celsius</h1>
+
+<form asp-action="Convertir" asp-controller="Temperatura" method="get" class="mb-3">
+    <label for="fahrenheit">Fahrenheit</label>
+    <input id="fahrenheit" name="fahrenheit" type="number" step="any"
+           value="@(Model?.Fahrenheit ?? 0)" class="form-control" />
+    <button type="submit" class="btn btn-primary mt-2">Convertir</button>
+</form>
+
+@if (Model != null && (Model.Fahrenheit != 0 || Context.Request.Query.ContainsKey("fahrenheit")))
+{
+    <p class="mt-3">
+        <strong>@Model.Fahrenheit</strong> °F =
+        <strong>@Model.Celsius.ToString("0.##")</strong> °C
+    </p>
+}

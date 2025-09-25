@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Verificar Anagrama";
+    string t1 = ViewBag.Texto1 as string ?? "";
+    string t2 = ViewBag.Texto2 as string ?? "";
+    bool? ok = ViewBag.Resultado as bool?;
+}
+
+<h1>Verificar Anagrama</h1>
+
+<form asp-action="Verificar" asp-controller="Anagrama" method="get">
+    <div class="mb-2">
+        <label for="texto1">Texto 1</label>
+        <input id="texto1" name="texto1" value="@t1" class="form-control" />
+    </div>
+    <div class="mb-2">
+        <label for="texto2">Texto 2</label>
+        <input id="texto2" name="texto2" value="@t2" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Verificar</button>
+</form>
+
+@if (ok.HasValue)
+{
+    <p class="mt-3">
+        "@t1" y "@t2" <strong>@(ok.Value ? "SON anagramas" : "NO son anagramas")</strong>.
+    </p>
+}

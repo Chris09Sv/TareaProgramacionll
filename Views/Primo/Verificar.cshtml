@@ -1,0 +1,12 @@
+﻿<h1>Primo</h1>
+<form asp-action="Verificar" asp-controller="Primo" method="get">
+    <input type="number" name="n" value="@ViewBag.N" class="form-control" />
+    <button class="btn btn-primary mt-2">Verificar</button>
+</form>
+
+@if (Context.Request.Query.ContainsKey("n"))
+{
+    <p class="mt-3">
+        El número <strong>@ViewBag.N</strong> @( (bool)ViewBag.EsPrimo ? "sí es primo" : "no es primo").
+    </p>
+}

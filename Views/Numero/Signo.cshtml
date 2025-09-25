@@ -1,0 +1,16 @@
+﻿
+@{
+    ViewData["Title"] = "Signo";
+}
+
+<h1>Signo</h1>
+
+<form asp-action="Signo" asp-controller="Numero" method="get">
+    <input type="number" name="numero"  class="form-control" />
+    <button type="submit" class="btn btn-primary">
+        Enviar
+    </button>
+</form>
+
+<p>El número es: <strong>@Model</strong></p>
+

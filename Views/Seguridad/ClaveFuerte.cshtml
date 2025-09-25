@@ -1,0 +1,13 @@
+﻿<h1>Validar contraseña</h1>
+
+<form asp-action="ClaveFuerte" asp-controller="Seguridad" method="get">
+    <input type="password" name="clave" value="@ViewBag.Clave" class="form-control" />
+    <button class="btn btn-primary mt-2">Validar</button>
+</form>
+
+@if (!string.IsNullOrEmpty(ViewBag.Clave))
+{
+    <p class="mt-3">
+        La clave <strong>@ViewBag.Clave</strong> @( (bool)ViewBag.Segura ? "es segura" : "NO es segura").
+    </p>
+}

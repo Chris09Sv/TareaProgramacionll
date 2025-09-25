@@ -1,0 +1,13 @@
+﻿<h1>Día de la semana</h1>
+
+<form asp-action="DiaSemana" asp-controller="Fecha" method="get">
+    <input type="date" name="fecha" class="form-control" />
+    <button class="btn btn-primary mt-2">Ver</button>
+</form>
+
+@if (ViewBag.Dia != null)
+{
+    <p class="mt-3">
+        @ViewBag.Fecha cae en <strong>@ViewBag.Dia</strong>.
+    </p>
+}

@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Tabla";
+}
+
+<form asp-action="Tabla" asp-controller="Numero" method="get">
+
+    <input type="number" name="numero"  class="form-control" />
+    <button type="submit" class="btn btn-primary">
+        Enviar
+    </button>
+</form>
+
+<p>El número es: <strong>@Model</strong></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Operación</th><th>Resultado</th></tr>
+    </thead>
+<tbody>
+    @for ( int i =1; i<= 12; i++)
+    {
+        <tr>
+            <td>@Model x @i</td>
+            <td>@(Model* i)</td>
+
+        </tr>
+        }
+</tbody>
+</table>

@@ -1,0 +1,11 @@
+﻿<h1>Usuario de correo</h1>
+
+<form asp-action="Usuario" asp-controller="Correo" method="get">
+    <input name="email" type="email" value="@ViewBag.Email" class="form-control" />
+    <button class="btn btn-primary mt-2">Obtener usuario</button>
+</form>
+
+@if (ViewBag.Usuario != null)
+{
+    <p class="mt-3">Usuario: <strong>@ViewBag.Usuario</strong></p>
+}
